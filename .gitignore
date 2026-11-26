@@ -1,0 +1,11 @@
+# Dataset (142MB exceeds GitHub 100MB limit)
+train.csv
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment & OS
+.vscode/
+.DS_Store
