@@ -1,49 +1,66 @@
 # MNIST Neural Network from Scratch (NumPy)
 
-A standalone 2-layer Neural Network built completely from scratch using NumPy (no TensorFlow, PyTorch, or Keras), adapted for **VS Code**.
-
-## Project Files
-
-- **`predict.py`**: Interactive testing tool to give the model any sample number or custom image and see the prediction with ASCII preview and confidence score.
-- **`mnist_nn.py`**: Standalone Python script with `# %%` cell markers for training and evaluating in the VS Code terminal or interactive window.
-- **`mnist_nn.ipynb`**: Clean Jupyter Notebook configured for VS Code's built-in notebook editor without any Kaggle paths.
-- **`mnist_weights.npz`**: Saved trained model weights ($W^{[1]}, b^{[1]}, W^{[2]}, b^{[2]}$).
-- **`simple-mnist-nn-from-scratch-numpy-no-tf-keras.ipynb`**: The original Kaggle notebook copy.
+A 2-layer Neural Network built from scratch using pure **NumPy** (no TensorFlow, PyTorch, or Keras), trained on the MNIST digit dataset.
 
 ---
 
-## How to Test the Model (`predict.py`)
+## Performance
+- **Training Accuracy**: ~85% (after 500 iterations)
+- **Validation (Dev) Accuracy**: ~85% on unseen test digits
 
-Open the terminal in VS Code (`Ctrl + ~`) in `C:\Users\abdnour\Documents\MNIST project`:
+---
 
-### 1. Test by sample number directly:
-```powershell
-python predict.py 7
-```
-Output:
-- Actual label vs Model prediction
-- ASCII art rendering of the digit directly in your terminal
-- Percentage confidence bar chart for all 10 digits
-- High-resolution image saved to `test_result.png`
+## Acknowledgments & What Was Changed
 
-### 2. Interactive Mode:
-```powershell
+This project is adapted from the popular Kaggle notebook [Simple MNIST NN from scratch](https://www.kaggle.com/code/wwsalmon/simple-mnist-nn-from-scratch-numpy-no-tf-keras) by **Samson Zhang**.
+
+### What I added and improved:
+1. **VS Code & Local Setup**: Removed all Kaggle-specific environment dependencies (`/kaggle/input/...`) so it runs locally out of the box in VS Code.
+2. **Interactive Testing Tool (`predict.py`)**: Built a custom command-line tool that lets you enter any digit (`0`–`9`), pick random samples, or supply custom image files, displaying ASCII art of the digit along with confidence percentages.
+3. **Pre-trained Weights (`mnist_weights.npz`)**: Included saved weights so anyone cloning this repository can test the network immediately without retraining.
+4. **Bug Fixes & Numerical Stability**:
+   - Fixed bias gradients (`db1`, `db2`) to sum across columns instead of collapsing to a single scalar.
+   - Fixed softmax to subtract the max value, preventing exponential overflow.
+   - Dynamic batch sizing `m` instead of relying on a global variable.
+5. **Code Cleanup**: Refactored the codebase into clean, human-readable Python without bloated comments or boilerplate.
+
+---
+
+## Project Structure
+
+- **`predict.py`**: Interactive testing tool to test individual digits, random samples, or your own drawings.
+- **`mnist_nn.py`**: Model architecture, training loop, and evaluation script.
+- **`mnist_nn.ipynb`**: Jupyter Notebook version for VS Code's notebook editor.
+- **`mnist_weights.npz`**: Saved weights and biases for instant inference.
+- **`simple-mnist-nn-from-scratch-numpy-no-tf-keras.ipynb`**: The original Kaggle notebook.
+
+---
+
+## How to Test the Model
+
+Clone the repository and run:
+
+```bash
 python predict.py
 ```
-- Type any sample number (e.g. `0`, `42`, `150`) to test that sample.
-- Type `r` to pick a random digit from the dataset.
-- Type `q` to exit.
 
-### 3. Test your own drawing / image:
-You can draw a digit in Paint, save it as `digit.png`, and test it:
-```powershell
-python predict.py digit.png
+- Type any digit **`0`–`9`** (e.g. `1`, `7`, `3`) to test that number.
+- Type **`r`** to test a random digit from the dataset.
+- Type an image filename (e.g. **`my_digit.png`**) to test your own drawing.
+- Type **`q`** to quit.
+
+You can also test a digit directly from the command line:
+```bash
+python predict.py 7
 ```
 
 ---
 
-## How to Retrain the Model
-```powershell
+## How to Train from Scratch
+
+Place the MNIST `train.csv` (from Kaggle's [Digit Recognizer](https://www.kaggle.com/competitions/digit-recognizer/data)) in the project root, then run:
+
+```bash
 python mnist_nn.py
 ```
-Or open `mnist_nn.ipynb` in VS Code and click **Run All**.
+Or open **`mnist_nn.ipynb`** in VS Code and click **Run All**.
